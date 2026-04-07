@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CinemaWorld 🎬 | The Ultimate Film Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Exo+2:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --bg:#020408;--bg2:#050b14;--bg3:#080f1c;
+  --gold:#ffd700;--gold2:#ffaa00;--crimson:#e50914;
+  --cyan:#00e5ff;--violet:#9d4edd;--green:#39ff14;
+  --text:#f0f0f0;--dim:#8899aa;
+  --card:#0a1628;--border:#1a2840;
+  --glow-gold:0 0 20px rgba(255,215,0,.5),0 0 60px rgba(255,215,0,.2);
+  --glow-red:0 0 20px rgba(229,9,20,.5),0 0 60px rgba(229,9,20,.2);
+  --glow-cyan:0 0 20px rgba(0,229,255,.5),0 0 60px rgba(0,229,255,.2);
+  --glow-violet:0 0 20px rgba(157,78,221,.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cur{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;box-shadow:var(--glow-gold);transition:transform .15s}
+#cur-ring{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all .3s ease;opacity:.6}
+
+/* ── STARS BG ── */
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 20% 50%,rgba(157,78,221,.06) 0%,transparent 60%),
+  radial-gradient(ellipse at 80% 20%,rgba(229,9,20,.05) 0%,transparent 50%),
+  radial-gradient(ellipse at 60% 80%,rgba(0,229,255,.04) 0%,transparent 50%);
+pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:14px 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(2,4,8,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,215,0,.15)}
+.logo{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:900;
+  background:linear-gradient(90deg,var(--gold),var(--crimson),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:3px;text-decoration:none}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.85rem;
+  letter-spacing:2px;text-transform:uppercase;transition:color .3s;cursor:none}
+.nav-links a:hover{color:var(--gold);text-shadow:var(--glow-gold)}
+.nav-badge{background:var(--crimson);color:#fff;padding:2px 8px;border-radius:4px;
+  font-size:.7rem;letter-spacing:1px;margin-left:6px;
+  animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;z-index:1;padding:100px 4% 60px;
+  overflow:hidden}
+.hero-bg{position:absolute;inset:0;
+  background:linear-gradient(135deg,#020408 0%,#0d0218 40%,#020408 100%);z-index:0}
+.hero-particles{position:absolute;inset:0;z-index:0}
+.particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(100vh);opacity:0}10%{opacity:.8}90%{opacity:.3}100%{transform:translateY(-10vh);opacity:0}}
+.hero-content{position:relative;z-index:1;max-width:900px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,215,0,.3);padding:6px 18px;border-radius:100px;
+  font-size:.75rem;letter-spacing:3px;color:var(--gold);margin-bottom:24px;
+  background:rgba(255,215,0,.05);text-transform:uppercase}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(2.5rem,7vw,6rem);
+  font-weight:900;line-height:1.0;margin-bottom:16px}
+.hero-title .line1{color:var(--text)}
+.hero-title .line2{color:transparent;
+  -webkit-text-stroke:2px var(--gold);
+  text-shadow:var(--glow-gold);display:block}
+.hero-title .line3{background:linear-gradient(90deg,var(--crimson),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+.hero-sub{font-size:1.1rem;color:var(--dim);max-width:600px;margin:0 auto 36px;line-height:1.8;letter-spacing:.5px}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.hstat{text-align:center}
+.hstat-num{font-family:'Cinzel',serif;font-size:2.4rem;font-weight:700;color:var(--gold);display:block;text-shadow:var(--glow-gold)}
+.hstat-lbl{font-size:.72rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+.hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-glow{padding:14px 36px;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:.9rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;
+  border:none;cursor:none;border-radius:4px;transition:all .3s ease}
+.btn-red{background:var(--crimson);color:#fff;box-shadow:var(--glow-red)}
+.btn-red:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(229,9,20,.8)}
+.btn-outline-gold{background:transparent;color:var(--gold);
+  border:1px solid var(--gold);box-shadow:var(--glow-gold)}
+.btn-outline-gold:hover{background:rgba(255,215,0,.1);transform:translateY(-3px)}
+.scroll-down{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  color:var(--dim);animation:bounce 2s ease infinite;cursor:none}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── SECTION COMMON ── */
+section{padding:80px 4%;position:relative;z-index:1}
+.sec-header{text-align:center;margin-bottom:60px}
+.sec-tag{font-family:'Rajdhani',sans-serif;font-size:.72rem;color:var(--cyan);
+  letter-spacing:5px;text-transform:uppercase;display:block;margin-bottom:10px}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700}
+.sec-title span{color:var(--gold)}
+.sec-line{width:80px;height:2px;margin:16px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--crimson),transparent)}
+.designed-by{font-size:.7rem;color:var(--dim);letter-spacing:2px;
+  text-transform:uppercase;margin-top:8px;opacity:.6}
+
+/* ── INDUSTRIES TABS ── */
+#industries{background:var(--bg2)}
+.ind-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:50px}
+.ind-tab{padding:10px 28px;border:1px solid var(--border);border-radius:100px;
+  background:transparent;color:var(--dim);font-family:'Rajdhani',sans-serif;
+  font-size:.85rem;letter-spacing:2px;text-transform:uppercase;cursor:none;
+  transition:all .3s ease}
+.ind-tab.active,.ind-tab:hover{border-color:var(--gold);color:var(--gold);
+  background:rgba(255,215,0,.08);box-shadow:var(--glow-gold)}
+.ind-content{display:none}
+.ind-content.active{display:block}
+.ind-intro{display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center;
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:40px;margin-bottom:40px;position:relative;overflow:hidden}
+.ind-intro::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--crimson),var(--violet))}
+.ind-badge{font-size:5rem;text-align:center}
+.ind-title{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;
+  color:var(--gold);margin-bottom:8px}
+.ind-desc{color:var(--dim);line-height:1.8;font-size:.95rem}
+.ind-facts{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+.ind-fact{background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.15);
+  border-radius:10px;padding:12px 18px;text-align:center}
+.ind-fact strong{display:block;font-size:1.4rem;color:var(--gold);font-family:'Cinzel',serif}
+.ind-fact span{font-size:.72rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+
+/* ── ACTOR CARDS ── */
+.actors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.actor-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:all .4s cubic-bezier(.175,.885,.32,1.275);cursor:none;
+  position:relative}
+.actor-card:hover{transform:translateY(-12px) scale(1.02);border-color:var(--gold);
+  box-shadow:var(--glow-gold),0 20px 60px rgba(0,0,0,.6)}
+.actor-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--crimson));z-index:2;
+  transform:scaleX(0);transition:transform .4s ease}
+.actor-card:hover::before{transform:scaleX(1)}
+.actor-img-wrap{height:260px;overflow:hidden;position:relative}
+.actor-img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;
+  background:linear-gradient(135deg,#0a1020,#1a2040)}
+.actor-card:hover .actor-img{transform:scale(1.08)}
+.actor-avatar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:3.5rem;font-weight:700;
+  background:linear-gradient(135deg,#0d1a2e,#1a2844)}
+.actor-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(2,4,8,.95) 100%);
+  opacity:0;transition:opacity .4s ease;display:flex;align-items:flex-end;padding:16px}
+.actor-card:hover .actor-overlay{opacity:1}
+.actor-quick{font-size:.78rem;color:var(--dim);line-height:1.7}
+.actor-info{padding:18px}
+.actor-name{font-family:'Cinzel',serif;font-size:1.05rem;font-weight:700;
+  color:var(--text);margin-bottom:4px}
+.actor-real{font-size:.75rem;color:var(--dim);margin-bottom:8px;letter-spacing:.5px}
+.actor-nw{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.25);
+  border-radius:100px;padding:3px 10px;font-size:.75rem;color:var(--gold)}
+.actor-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.atag{background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.25);
+  padding:2px 8px;border-radius:4px;font-size:.68rem;color:var(--crimson);
+  letter-spacing:.5px}
+.atag.hit{background:rgba(57,255,20,.08);border-color:rgba(57,255,20,.25);color:var(--green)}
+.atag.flop{background:rgba(229,9,20,.08);border-color:rgba(229,9,20,.25);color:var(--crimson)}
+
+/* ── BOX OFFICE ── */
+#boxoffice{background:var(--bg3)}
+.bo-table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}
+.bo-table{width:100%;border-collapse:collapse}
+.bo-table th{background:rgba(255,215,0,.08);color:var(--gold);
+  font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:2px;
+  text-transform:uppercase;padding:16px 20px;text-align:left;
+  border-bottom:1px solid var(--border);white-space:nowrap}
+.bo-table td{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:.88rem;color:var(--dim);vertical-align:middle;white-space:nowrap}
+.bo-table tr:hover td{background:rgba(255,215,0,.04);color:var(--text)}
+.bo-table tr:last-child td{border-bottom:none}
+.rank-badge{width:36px;height:36px;border-radius:50%;display:inline-flex;
+  align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:700;font-size:.85rem}
+.rank-1{background:linear-gradient(135deg,var(--gold),#ff8c00);color:#000}
+.rank-2{background:linear-gradient(135deg,#c0c0c0,#a8a8a8);color:#000}
+.rank-3{background:linear-gradient(135deg,#cd7f32,#a0522d);color:#fff}
+.rank-n{background:rgba(255,255,255,.08);color:var(--dim)}
+.bar-cell{min-width:140px}
+.earn-bar-bg{height:8px;background:rgba(255,255,255,.06);border-radius:100px;overflow:hidden}
+.earn-bar{height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--crimson),var(--gold));
+  transition:width 1s ease}
+.earn-val{font-family:'Cinzel',serif;color:var(--gold);font-weight:700;font-size:.95rem}
+.film-title-cell{font-family:'Cinzel',serif;color:var(--text);font-weight:600}
+.industry-pill{padding:3px 10px;border-radius:100px;font-size:.68rem;letter-spacing:1px;font-weight:700;text-transform:uppercase}
+.pill-bollywood{background:rgba(255,107,107,.15);color:#ff6b6b;border:1px solid rgba(255,107,107,.3)}
+.pill-tollywood{background:rgba(157,78,221,.15);color:#9d4edd;border:1px solid rgba(157,78,221,.3)}
+.pill-sandalwood{background:rgba(57,255,20,.12);color:#39ff14;border:1px solid rgba(57,255,20,.25)}
+.pill-hollywood{background:rgba(0,229,255,.12);color:var(--cyan);border:1px solid rgba(0,229,255,.25)}
+.pill-kollywood{background:rgba(255,170,0,.12);color:var(--gold2);border:1px solid rgba(255,170,0,.3)}
+
+/* ── NET WORTH CHART ── */
+#networth{background:var(--bg2)}
+.nw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.nw-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:24px;transition:all .3s ease;cursor:none}
+.nw-card:hover{border-color:var(--violet);box-shadow:var(--glow-violet);transform:translateY(-6px)}
+.nw-header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.nw-avatar{width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#0d1a2e,#2a1a4e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;font-weight:700;font-family:'Cinzel',serif;color:var(--gold);
+  border:2px solid rgba(255,215,0,.3);flex-shrink:0}
+.nw-name{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--text)}
+.nw-industry{font-size:.72rem;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.nw-amount{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:700;
+  color:var(--gold);text-shadow:var(--glow-gold);margin-bottom:8px}
+.nw-bar-bg{height:6px;background:rgba(255,255,255,.06);border-radius:100px;margin-bottom:12px}
+.nw-bar{height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--violet),var(--gold))}
+.nw-films{font-size:.78rem;color:var(--dim);display:flex;gap:10px;flex-wrap:wrap}
+.nw-film{background:rgba(157,78,221,.1);border:1px solid rgba(157,78,221,.2);
+  padding:2px 8px;border-radius:4px;color:#c77dff}
+
+/* ── HIT FLOP ── */
+#hitflop{background:var(--bg)}
+.hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.hf-col{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.hf-header{padding:20px 24px;display:flex;align-items:center;gap:12px}
+.hf-header.hits{background:linear-gradient(90deg,rgba(57,255,20,.1),transparent);
+  border-bottom:1px solid rgba(57,255,20,.2)}
+.hf-header.flops{background:linear-gradient(90deg,rgba(229,9,20,.1),transparent);
+  border-bottom:1px solid rgba(229,9,20,.2)}
+.hf-icon{font-size:1.8rem}
+.hf-title{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700}
+.hf-title.green{color:var(--green)}
+.hf-title.red{color:var(--crimson)}
+.hf-list{list-style:none;padding:16px 0}
+.hf-item{padding:12px 24px;display:flex;align-items:center;gap:14px;
+  border-bottom:1px solid rgba(255,255,255,.04);transition:background .3s}
+.hf-item:hover{background:rgba(255,255,255,.03)}
+.hf-item:last-child{border-bottom:none}
+.hf-num{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;color:var(--dim);flex-shrink:0}
+.hf-film{flex:1}
+.hf-film-name{font-size:.9rem;color:var(--text);font-weight:600}
+.hf-film-meta{font-size:.75rem;color:var(--dim);margin-top:2px}
+.hf-earn{font-family:'Cinzel',serif;font-size:.9rem;font-weight:700}
+.hf-earn.green{color:var(--green)}
+.hf-earn.red{color:var(--crimson)}
+
+/* ── TIMELINE ── */
+#timeline{background:var(--bg3)}
+.tl-wrap{max-width:900px;margin:0 auto;position:relative}
+.tl-wrap::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),var(--crimson),var(--violet),transparent);
+  transform:translateX(-50%)}
+.tl-item{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;margin-bottom:40px;align-items:center}
+.tl-left{text-align:right;padding-right:30px}
+.tl-right{padding-left:30px}
+.tl-center{display:flex;justify-content:center}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--gold);
+  border:3px solid var(--bg3);box-shadow:var(--glow-gold);flex-shrink:0}
+.tl-year{font-family:'Cinzel',serif;font-size:.8rem;color:var(--gold);
+  letter-spacing:2px;margin-bottom:6px}
+.tl-film{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.tl-detail{font-size:.8rem;color:var(--dim);line-height:1.6}
+.tl-earn{color:var(--gold);font-weight:700}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:40px 4%;
+  text-align:center;position:relative;z-index:1}
+.footer-logo{font-family:'Cinzel',serif;font-size:2rem;font-weight:900;
+  background:linear-gradient(90deg,var(--gold),var(--crimson));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+footer p{color:var(--dim);font-size:.82rem;letter-spacing:1px}
+footer strong{color:var(--gold)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── LIGHTNING ── */
+.lightning{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:2;opacity:0}
+.lightning.flash{animation:flash .15s ease}
+@keyframes flash{0%,100%{opacity:0}50%{opacity:.03}}
+
+@media(max-width:768px){
+  .hf-grid{grid-template-columns:1fr}
+  .tl-wrap::before{left:20px}
+  .tl-item{grid-template-columns:20px 1fr;grid-template-areas:'dot right' 'dot left'}
+  .tl-left{text-align:left;padding-right:0;padding-left:20px;grid-area:left}
+  .tl-right{grid-area:right;padding-left:20px}
+  .tl-center{grid-area:dot;align-self:start;padding-top:4px}
+  .ind-intro{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="lightning" id="lightning"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">🎬 CinemaWorld</a>
+  <ul class="nav-links">
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#boxoffice">Box Office</a></li>
+    <li><a href="#networth">Stars</a></li>
+    <li><a href="#hitflop">Hit &amp; Flop</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+  <span style="font-size:.72rem;color:var(--dim);letter-spacing:1px">DESIGNED BY <strong style="color:var(--gold)">AKSHAY SAWANT</strong></span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><i class="fas fa-film"></i> THE ULTIMATE CINEMA UNIVERSE</div>
+    <h1 class="hero-title">
+      <span class="line1">CINEMA</span>
+      <span class="line2">WORLD</span>
+      <span class="line3">UNLIMITED</span>
+    </h1>
+    <p class="hero-sub">Hollywood · Bollywood · Tollywood · Sandalwood · Kollywood — Every Frame. Every Star. Every Record.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num" data-target="10000">0</span><span class="hstat-lbl">Films</span></div>
+      <div class="hstat"><span class="hstat-num" data-target="500">0</span><span class="hstat-lbl">Top Stars</span></div>
+      <div class="hstat"><span class="hstat-num" data-target="33">0</span><span class="hstat-lbl">Years Data</span></div>
+      <div class="hstat"><span class="hstat-num" data-target="5">0</span><span class="hstat-lbl">Industries</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#boxoffice" class="btn-glow btn-red"><i class="fas fa-play"></i> &nbsp;Explore Records</a>
+      <a href="#networth" class="btn-glow btn-outline-gold"><i class="fas fa-star"></i> &nbsp;Top Stars</a>
+    </div>
+  </div>
+  <div class="scroll-down"><i class="fas fa-chevron-down fa-2x"></i></div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="sec-header reveal">
+    <span class="sec-tag">// Film Industries</span>
+    <h2 class="sec-title">The <span>Cinema</span> Universe</h2>
+    <div class="sec-line"></div>
+    <p class="designed-by">Designed by Akshay Sawant</p>
+  </div>
+  <div class="ind-tabs">
+    <button class="ind-tab active" onclick="showInd('bollywood',this)">🎭 Bollywood</button>
+    <button class="ind-tab" onclick="showInd('tollywood',this)">🌟 Tollywood</button>
+    <button class="ind-tab" onclick="showInd('sandalwood',this)">🦁 Sandalwood</button>
+    <button class="ind-tab" onclick="showInd('kollywood',this)">🎶 Kollywood</button>
+    <button class="ind-tab" onclick="showInd('hollywood',this)">🎬 Hollywood</button>
+  </div>
+
+  <!-- BOLLYWOOD -->
+  <div class="ind-content active" id="ind-bollywood">
+    <div class="ind-intro">
+      <div class="ind-badge">🎭</div>
+      <div>
+        <div class="ind-title">Bollywood — Hindi Cinema</div>
+        <p class="ind-desc">Based in Mumbai, Bollywood is the world's largest film industry by number of films produced. Known for its vibrant musicals, dramatic storytelling, and iconic stars that transcend generations. With roots going back to 1913, Bollywood has given the world timeless classics and record-breaking blockbusters.</p>
+        <div class="ind-facts">
+          <div class="ind-fact"><strong>1913</strong><span>Founded</span></div>
+          <div class="ind-fact"><strong>1,800+</strong><span>Films/Year</span></div>
+          <div class="ind-fact"><strong>Mumbai</strong><span>Hub City</span></div>
+          <div class="ind-fact"><strong>₹19,000 Cr</strong><span>Annual Revenue</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="actors-grid">
+      <!-- Actor cards -->
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a2e,#3d1560);color:var(--gold)">SRK</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: DDLJ, Devdas, Kal Ho Naa Ho, Don, My Name is Khan, Chennai Express, Happy New Year, Jawan, Pathaan<br/>Flops: Ra.One, Fan, Zero</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Shah Rukh Khan</div>
+          <div class="actor-real">Born: 2 Nov 1965 · New Delhi</div>
+          <div class="actor-nw">💰 Net Worth: $770M</div>
+          <div class="actor-tags"><span class="atag hit">King Khan</span><span class="atag">52 Films</span><span class="atag hit">₹8000Cr+ Box Office</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a1200,#3d2a00);color:var(--gold2)">SK</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Maine Pyar Kiya, Hum Aapke Hain Koun, Bajrangi Bhaijaan, Sultan, Tiger Zinda Hai, Dabangg<br/>Flops: Veer, Jai Ho</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Salman Khan</div>
+          <div class="actor-real">Born: 27 Dec 1965 · Indore</div>
+          <div class="actor-nw">💰 Net Worth: $310M</div>
+          <div class="actor-tags"><span class="atag hit">Bhai</span><span class="atag">100 Films</span><span class="atag">₹5000Cr+</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a1a0a,#1a3a1a);color:var(--green)">AB</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Sholay, Deewar, Zanjeer, Black, Paa, Pink, Badla<br/>Career Span: 1969–Present · Legend</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Amitabh Bachchan</div>
+          <div class="actor-real">Born: 11 Oct 1942 · Allahabad</div>
+          <div class="actor-nw">💰 Net Worth: $400M</div>
+          <div class="actor-tags"><span class="atag hit">Shahenshah</span><span class="atag">200+ Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a0a1a,#1a1a3a);color:var(--cyan)">AK</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Lagaan, Taare Zameen Par, 3 Idiots, PK, Dangal, Secret Superstar<br/>One film per year policy. Global icon.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Aamir Khan</div>
+          <div class="actor-real">Born: 14 Mar 1965 · Mumbai</div>
+          <div class="actor-nw">💰 Net Worth: $220M</div>
+          <div class="actor-tags"><span class="atag hit">Mr Perfectionist</span><span class="atag">50 Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a0a,#3a1a1a);color:var(--crimson)">HR</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Kaho Naa Pyaar Hai, Krrish, Dhoom 2, Zindagi Na Milegi Dobara, War, Fighter<br/>Flops: Mohenjo Daro, Kites</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Hrithik Roshan</div>
+          <div class="actor-real">Born: 10 Jan 1974 · Mumbai</div>
+          <div class="actor-nw">💰 Net Worth: $370M</div>
+          <div class="actor-tags"><span class="atag hit">Greek God</span><span class="atag">25 Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a1a,#3a1a3a);color:#ff69b4)">DP</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Om Shanti Om, Bajirao Mastani, Padmaavat, Piku, Chhapaak, Pathaan, Kalki 2898-AD</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Deepika Padukone</div>
+          <div class="actor-real">Born: 5 Jan 1986 · Copenhagen</div>
+          <div class="actor-nw">💰 Net Worth: $65M</div>
+          <div class="actor-tags"><span class="atag hit">Queen</span><span class="atag">45 Films</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOLLYWOOD -->
+  <div class="ind-content" id="ind-tollywood">
+    <div class="ind-intro">
+      <div class="ind-badge">🌟</div>
+      <div>
+        <div class="ind-title">Tollywood — Telugu Cinema</div>
+        <p class="ind-desc">Based in Hyderabad (Ramoji Film City), Telugu cinema is one of India's biggest film industries. Known for grand action sequences, massive productions, and pan-India blockbusters. Baahubali, RRR, and Pushpa changed global perceptions of Indian cinema.</p>
+        <div class="ind-facts">
+          <div class="ind-fact"><strong>1909</strong><span>Founded</span></div>
+          <div class="ind-fact"><strong>300+</strong><span>Films/Year</span></div>
+          <div class="ind-fact"><strong>Hyderabad</strong><span>Hub City</span></div>
+          <div class="ind-fact"><strong>₹5,000 Cr</strong><span>Annual Revenue</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="actors-grid">
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a0a1a,#1a0a3a);color:var(--violet)">PB</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Baahubali 1&2, Saaho, Radhe Shyam, Adipurush, Kalki 2898-AD<br/>Darling of Telugu cinema. Pan-India superstar.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Prabhas</div>
+          <div class="actor-real">Born: 23 Oct 1979 · Narsapuram</div>
+          <div class="actor-nw">💰 Net Worth: $50M</div>
+          <div class="actor-tags"><span class="atag hit">Darling</span><span class="atag">25 Films</span><span class="atag hit">Pan-India</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a1a0a,#1a3a0a);color:var(--green)">NTR</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: RRR, Nannaku Prematho, Temper, Aravinda Sametha, Devara<br/>National Award winner. Son of legendary NTR.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Jr NTR</div>
+          <div class="actor-real">Born: 20 May 1983 · Hyderabad</div>
+          <div class="actor-nw">💰 Net Worth: $35M</div>
+          <div class="actor-tags"><span class="atag hit">Young Tiger</span><span class="atag">30 Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a00,#3a2000);color:var(--gold2)">RC</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Magadheera, Rangasthalam, RRR, Game Changer<br/>National Award winner. Telugu + Bollywood icon.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Ram Charan</div>
+          <div class="actor-real">Born: 27 Mar 1985 · Chennai</div>
+          <div class="actor-nw">💰 Net Worth: $70M</div>
+          <div class="actor-tags"><span class="atag hit">Mega Power Star</span><span class="atag">20 Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a0a,#3a0a0a);color:var(--crimson)">AA</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Arya, Bunny, Julayi, Race Gurram, Sarrainodu, Pushpa 1&2, Ala Vaikunthapurramuloo<br/>National Award winner.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Allu Arjun</div>
+          <div class="actor-real">Born: 8 Apr 1983 · Chennai</div>
+          <div class="actor-nw">💰 Net Worth: $65M</div>
+          <div class="actor-tags"><span class="atag hit">Stylish Star</span><span class="atag">25 Films</span><span class="atag hit">₹1700Cr Pushpa2</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a0a1a,#0a1a3a);color:var(--cyan)">MS</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Dookudu, Srimanthudu, Bharat Ane Nenu, Maharshi, Sarileru Neekevvaru, SSMB29<br/>Director's Hero.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Mahesh Babu</div>
+          <div class="actor-real">Born: 9 Aug 1975 · Chennai</div>
+          <div class="actor-nw">💰 Net Worth: $30M</div>
+          <div class="actor-tags"><span class="atag hit">Prince</span><span class="atag">28 Films</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SANDALWOOD -->
+  <div class="ind-content" id="ind-sandalwood">
+    <div class="ind-intro">
+      <div class="ind-badge">🦁</div>
+      <div>
+        <div class="ind-title">Sandalwood — Kannada Cinema</div>
+        <p class="ind-desc">Based in Bangalore, Kannada cinema is known as Sandalwood — named after the fragrant sandalwood trees of Karnataka. KGF Chapter 2 shattered every box office record and made Kannada cinema a global phenomenon, collecting over ₹1200 crore worldwide.</p>
+        <div class="ind-facts">
+          <div class="ind-fact"><strong>1934</strong><span>Founded</span></div>
+          <div class="ind-fact"><strong>150+</strong><span>Films/Year</span></div>
+          <div class="ind-fact"><strong>Bangalore</strong><span>Hub City</span></div>
+          <div class="ind-fact"><strong>KGF 2</strong><span>₹1200Cr Record</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="actors-grid">
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a00,#3a1a00);color:var(--gold)">YASH</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: KGF Chapter 1 (₹250Cr), KGF Chapter 2 (₹1200Cr+), Toxic (upcoming)<br/>Rocky Bhai. Pan-India sensation.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Yash</div>
+          <div class="actor-real">Born: 8 Jan 1986 · Hassan, Karnataka</div>
+          <div class="actor-nw">💰 Net Worth: $15M</div>
+          <div class="actor-tags"><span class="atag hit">Rocky Bhai</span><span class="atag">25 Films</span><span class="atag hit">KGF Legend</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a0a1a,#1a1a3a);color:var(--violet)">DK</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Gaja, Mungaru Male, Ambarish tribute films, challenging star<br/>One of Sandalwood's biggest stars.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Darshan</div>
+          <div class="actor-real">Born: 16 Feb 1977 · Mysore</div>
+          <div class="actor-nw">💰 Net Worth: $20M</div>
+          <div class="actor-tags"><span class="atag hit">Challenging Star</span><span class="atag">50 Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a1a0a,#1a3a1a);color:var(--green)">SK</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Mungaru Male, Aa Dinagalu, Eega (Tamil/Telugu), Vikrant Rona<br/>Actor in Kannada, Tamil, Telugu, Malayalam, Hindi.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Sudeep (Kichcha)</div>
+          <div class="actor-real">Born: 2 Sep 1973 · Shimoga</div>
+          <div class="actor-nw">💰 Net Worth: $10M</div>
+          <div class="actor-tags"><span class="atag hit">Kichcha</span><span class="atag">40 Films</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KOLLYWOOD -->
+  <div class="ind-content" id="ind-kollywood">
+    <div class="ind-intro">
+      <div class="ind-badge">🎶</div>
+      <div>
+        <div class="ind-title">Kollywood — Tamil Cinema</div>
+        <p class="ind-desc">Based in Chennai, Tamil cinema is one of India's oldest and most respected film industries. Known for socially conscious filmmaking, legendary composers like AR Rahman, and superstars like Rajinikanth and Kamal Haasan. Produced global classics and record breakers including 2.0 and Leo.</p>
+        <div class="ind-facts">
+          <div class="ind-fact"><strong>1916</strong><span>Founded</span></div>
+          <div class="ind-fact"><strong>250+</strong><span>Films/Year</span></div>
+          <div class="ind-fact"><strong>Chennai</strong><span>Hub City</span></div>
+          <div class="ind-fact"><strong>₹3,500 Cr</strong><span>Annual Revenue</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="actors-grid">
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a00,#3a1a00);color:var(--gold)">RJ</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Baasha, Muthu, Kabali, Kaala, 2.0, Jailer, Vettaiyan<br/>The phenomenon. God of Tamil cinema.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Rajinikanth</div>
+          <div class="actor-real">Born: 12 Dec 1950 · Bengaluru</div>
+          <div class="actor-nw">💰 Net Worth: $50M</div>
+          <div class="actor-tags"><span class="atag hit">Thalaivar</span><span class="atag">170+ Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a0a1a,#0a1a3a);color:var(--cyan)">KH</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Nayakan, Virumandi, Dasavathaaram, Vishwaroopam, Vikram<br/>Actor, Director, Screenwriter. Living legend.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Kamal Haasan</div>
+          <div class="actor-real">Born: 7 Nov 1954 · Paramakudi</div>
+          <div class="actor-nw">💰 Net Worth: $20M</div>
+          <div class="actor-tags"><span class="atag hit">Ulaganayagan</span><span class="atag">200+ Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a1a0a,#1a2a0a);color:var(--green)">VJ</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Thuppakki, Jilla, Kaththi, Mersal, Master, Beast, Leo, GOAT<br/>Thalapathy. Tamil cinema's biggest star today.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Vijay (Thalapathy)</div>
+          <div class="actor-real">Born: 22 Jun 1974 · Chennai</div>
+          <div class="actor-nw">💰 Net Worth: $45M</div>
+          <div class="actor-tags"><span class="atag hit">Thalapathy</span><span class="atag">65 Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a1a,#3a0a3a);color:var(--violet)">AJ</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Billa, Mankatha, Vedalam, Vivegam, Valimai, Thunivu<br/>Thala Ajith. Style icon of Tamil cinema.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Ajith Kumar (Thala)</div>
+          <div class="actor-real">Born: 1 May 1971 · Secunderabad</div>
+          <div class="actor-nw">💰 Net Worth: $30M</div>
+          <div class="actor-tags"><span class="atag hit">Thala</span><span class="atag">60 Films</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOLLYWOOD -->
+  <div class="ind-content" id="ind-hollywood">
+    <div class="ind-intro">
+      <div class="ind-badge">🎬</div>
+      <div>
+        <div class="ind-title">Hollywood — American Cinema</div>
+        <p class="ind-desc">The global entertainment powerhouse based in Los Angeles, California. Hollywood sets the global standard for blockbusters, visual effects, and star power. Home to Marvel, DC, Disney, and the world's highest-grossing films of all time. Avatar, Avengers Endgame, and Titanic are among the all-time box office records.</p>
+        <div class="ind-facts">
+          <div class="ind-fact"><strong>1887</strong><span>Founded</span></div>
+          <div class="ind-fact"><strong>700+</strong><span>Films/Year</span></div>
+          <div class="ind-fact"><strong>Los Angeles</strong><span>Hub City</span></div>
+          <div class="ind-fact"><strong>$43B+</strong><span>Annual Revenue</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="actors-grid">
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a0a1a,#1a1a3a);color:var(--cyan)">DR</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Iron Man, Avengers series, Tropic Thunder, Sherlock Holmes<br/>Highest-paid actor in Hollywood history.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Robert Downey Jr.</div>
+          <div class="actor-real">Born: 4 Apr 1965 · New York</div>
+          <div class="actor-nw">💰 Net Worth: $300M</div>
+          <div class="actor-tags"><span class="atag hit">Iron Man</span><span class="atag">80+ Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a00,#3a1a00);color:var(--gold)">DJ</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Fast &amp; Furious series, Jumanji, Moana, Black Adam, Red One<br/>Highest-paid actor globally for multiple years.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Dwayne Johnson</div>
+          <div class="actor-real">Born: 2 May 1972 · Hayward, CA</div>
+          <div class="actor-nw">💰 Net Worth: $800M</div>
+          <div class="actor-tags"><span class="atag hit">The Rock</span><span class="atag">50+ Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#0a1a0a,#1a3a1a);color:var(--green)">LDC</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Titanic, Inception, The Wolf of Wall Street, The Revenant, Killers of the Flower Moon<br/>Oscar winner. Cinema legend.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Leonardo DiCaprio</div>
+          <div class="actor-real">Born: 11 Nov 1974 · Los Angeles</div>
+          <div class="actor-nw">💰 Net Worth: $300M</div>
+          <div class="actor-tags"><span class="atag hit">Oscar Winner</span><span class="atag">40+ Films</span></div>
+        </div>
+      </div>
+      <div class="actor-card">
+        <div class="actor-img-wrap"><div class="actor-avatar" style="background:linear-gradient(135deg,#1a0a1a,#3a1a3a);color:var(--violet)">SS</div>
+        <div class="actor-overlay"><div class="actor-quick">Hits: Wonder Woman, Justice League, Batman v Superman, Gal Gadot films, Barbie<br/>Biggest female star in Hollywood today.</div></div></div>
+        <div class="actor-info">
+          <div class="actor-name">Margot Robbie</div>
+          <div class="actor-real">Born: 2 Jul 1990 · Queensland, AU</div>
+          <div class="actor-nw">💰 Net Worth: $40M</div>
+          <div class="actor-tags"><span class="atag hit">Barbie</span><span class="atag">30+ Films</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOX OFFICE -->
+<section id="boxoffice">
+  <div class="sec-header reveal">
+    <span class="sec-tag">// All-Time Records</span>
+    <h2 class="sec-title">Box Office <span>Records</span> 1993–2026</h2>
+    <div class="sec-line"></div>
+    <p class="designed-by">Designed by Akshay Sawant</p>
+  </div>
+  <div class="bo-table-wrap reveal">
+    <table class="bo-table">
+      <thead><tr>
+        <th>#</th><th>Film</th><th>Year</th><th>Industry</th><th>Director</th><th>Collection</th><th>Bar</th>
+      </tr></thead>
+      <tbody id="bo-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- NET WORTH -->
+<section id="networth">
+  <div class="sec-header reveal">
+    <span class="sec-tag">// Star Power</span>
+    <h2 class="sec-title">Top Stars <span>Net Worth</span></h2>
+    <div class="sec-line"></div>
+    <p class="designed-by">Designed by Akshay Sawant</p>
+  </div>
+  <div class="nw-grid reveal" id="nw-grid"></div>
+</section>
+
+<!-- HIT FLOP -->
+<section id="hitflop">
+  <div class="sec-header reveal">
+    <span class="sec-tag">// Hit vs Flop</span>
+    <h2 class="sec-title">Biggest <span>Hits &amp; Flops</span></h2>
+    <div class="sec-line"></div>
+    <p class="designed-by">Designed by Akshay Sawant</p>
+  </div>
+  <div class="hf-grid reveal">
+    <div class="hf-col">
+      <div class="hf-header hits"><span class="hf-icon">🏆</span><span class="hf-title green">All-Time Biggest Hits</span></div>
+      <ul class="hf-list" id="hits-list"></ul>
+    </div>
+    <div class="hf-col">
+      <div class="hf-header flops"><span class="hf-icon">💀</span><span class="hf-title red">Biggest Flops</span></div>
+      <ul class="hf-list" id="flops-list"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="sec-header reveal">
+    <span class="sec-tag">// Cinema History</span>
+    <h2 class="sec-title">Cinema <span>Milestones</span> 1993–2026</h2>
+    <div class="sec-line"></div>
+    <p class="designed-by">Designed by Akshay Sawant</p>
+  </div>
+  <div class="tl-wrap reveal" id="tl-wrap"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🎬 CinemaWorld</div>
+  <p>Designed &amp; Developed by <strong>Akshay Sawant</strong> · AWS DevOps Engineer · Hinjawadi, Pune</p>
+  <p style="margin-top:8px;font-size:.72rem">Docker Multi-Stage Build Project · Spring Boot + Java 17 · Alpine Linux</p>
+</footer>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX-5+'px';cur.style.top=e.clientY-5+'px';
+  ring.style.left=e.clientX-16+'px';ring.style.top=e.clientY-16+'px';
+});
+document.querySelectorAll('a,button,.actor-card,.nw-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';ring.style.transform='scale(1.5)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)'});
+});
+
+// ── PARTICLES ───────────────────────────────────────────
+const pWrap=document.getElementById('particles');
+const cols=['#ffd700','#e50914','#00e5ff','#9d4edd','#39ff14'];
+for(let i=0;i<60;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  const size=1+Math.random()*3;
+  p.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;
+    background:${cols[Math.floor(Math.random()*cols.length)]};
+    animation-duration:${8+Math.random()*20}s;animation-delay:${Math.random()*15}s;
+    box-shadow:0 0 6px currentColor`;
+  pWrap.appendChild(p);
+}
+
+// ── INDUSTRIES TAB ──────────────────────────────────────
+function showInd(id,btn){
+  document.querySelectorAll('.ind-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.ind-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('ind-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── BOX OFFICE DATA ─────────────────────────────────────
+const boxOffice=[
+  {r:1,film:'Pushpa 2: The Rule',yr:2024,ind:'Tollywood',dir:'Sukumar',earn:1800,pill:'pill-tollywood'},
+  {r:2,film:'Baahubali 2: The Conclusion',yr:2017,ind:'Tollywood',dir:'SS Rajamouli',earn:1810,pill:'pill-tollywood'},
+  {r:3,film:'KGF Chapter 2',yr:2022,ind:'Sandalwood',dir:'Prashanth Neel',earn:1200,pill:'pill-sandalwood'},
+  {r:4,film:'RRR',yr:2022,ind:'Tollywood',dir:'SS Rajamouli',earn:1187,pill:'pill-tollywood'},
+  {r:5,film:'Jawan',yr:2023,ind:'Bollywood',dir:'Atlee',earn:1160,pill:'pill-bollywood'},
+  {r:6,film:'Pathaan',yr:2023,ind:'Bollywood',dir:'Siddharth Anand',earn:1050,pill:'pill-bollywood'},
+  {r:7,film:'Kalki 2898 AD',yr:2024,ind:'Tollywood',dir:'Nag Ashwin',earn:1000,pill:'pill-tollywood'},
+  {r:8,film:'Animal',yr:2023,ind:'Bollywood',dir:'Sandeep V. Reddy',earn:917,pill:'pill-bollywood'},
+  {r:9,film:'Gadar 2',yr:2023,ind:'Bollywood',dir:'Anil Sharma',earn:687,pill:'pill-bollywood'},
+  {r:10,film:'Leo',yr:2023,ind:'Kollywood',dir:'Lokesh Kanagaraj',earn:616,pill:'pill-kollywood'},
+  {r:11,film:'2.0',yr:2018,ind:'Kollywood',dir:'Shankar',earn:547,pill:'pill-kollywood'},
+  {r:12,film:'Baahubali: The Beginning',yr:2015,ind:'Tollywood',dir:'SS Rajamouli',earn:526,pill:'pill-tollywood'},
+  {r:13,film:'War',yr:2019,ind:'Bollywood',dir:'Siddharth Anand',earn:475,pill:'pill-bollywood'},
+  {r:14,film:'KGF Chapter 1',yr:2018,ind:'Sandalwood',dir:'Prashanth Neel',earn:250,pill:'pill-sandalwood'},
+  {r:15,film:'Dangal',yr:2016,ind:'Bollywood',dir:'Nitesh Tiwari',earn:387,pill:'pill-bollywood'},
+  {r:16,film:'Avengers: Endgame',yr:2019,ind:'Hollywood',dir:'Russo Brothers',earn:2790,pill:'pill-hollywood'},
+  {r:17,film:'Avatar: The Way of Water',yr:2022,ind:'Hollywood',dir:'James Cameron',earn:2320,pill:'pill-hollywood'},
+  {r:18,film:'Titanic',yr:1997,ind:'Hollywood',dir:'James Cameron',earn:2200,pill:'pill-hollywood'},
+  {r:19,film:'3 Idiots',yr:2009,ind:'Bollywood',dir:'Rajkumar Hirani',earn:460,pill:'pill-bollywood'},
+  {r:20,film:'DDLJ',yr:1995,ind:'Bollywood',dir:'Aditya Chopra',earn:101,pill:'pill-bollywood'},
+];
+const maxEarn=Math.max(...boxOffice.map(x=>x.earn));
+const tbody=document.getElementById('bo-tbody');
+boxOffice.sort((a,b)=>b.earn-a.earn).forEach((m,i)=>{
+  const rankClass=i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-n';
+  tbody.innerHTML+=`<tr>
+    <td><span class="rank-badge ${rankClass}">${i+1}</span></td>
+    <td class="film-title-cell">${m.film}</td>
+    <td>${m.yr}</td>
+    <td><span class="industry-pill ${m.pill}">${m.ind}</span></td>
+    <td>${m.dir}</td>
+    <td class="earn-val">₹${m.earn} Cr</td>
+    <td class="bar-cell"><div class="earn-bar-bg"><div class="earn-bar" style="width:${(m.earn/maxEarn*100).toFixed(1)}%"></div></div></td>
+  </tr>`;
+});
+
+// ── NET WORTH DATA ───────────────────────────────────────
+const stars=[
+  {init:'SRK',name:'Shah Rukh Khan',ind:'Bollywood',nw:'$770M',pct:95,films:['DDLJ','Devdas','Jawan','Pathaan']},
+  {init:'DJ',name:'Dwayne Johnson',ind:'Hollywood',nw:'$800M',pct:100,films:['Fast&Furious','Jumanji','Black Adam','Red One']},
+  {init:'AB',name:'Amitabh Bachchan',ind:'Bollywood',nw:'$400M',pct:60,films:['Sholay','Deewar','Pink','Badla']},
+  {init:'HR',name:'Hrithik Roshan',ind:'Bollywood',nw:'$370M',pct:55,films:['Krrish','Dhoom 2','War','Fighter']},
+  {init:'SK',name:'Salman Khan',ind:'Bollywood',nw:'$310M',pct:48,films:['Bajrangi','Sultan','Tiger','Dabangg']},
+  {init:'RC',name:'Ram Charan',ind:'Tollywood',nw:'$70M',pct:25,films:['RRR','Magadheera','Rangasthalam']},
+  {init:'AA',name:'Allu Arjun',ind:'Tollywood',nw:'$65M',pct:22,films:['Pushpa 1','Pushpa 2','Arya']},
+  {init:'DP',name:'Deepika Padukone',ind:'Bollywood',nw:'$65M',pct:22,films:['Pathaan','Padmaavat','Piku']},
+  {init:'PB',name:'Prabhas',ind:'Tollywood',nw:'$50M',pct:18,films:['Baahubali','Kalki 2898']},
+  {init:'AK',name:'Aamir Khan',ind:'Bollywood',nw:'$220M',pct:38,films:['Dangal','3 Idiots','PK','Lagaan']},
+  {init:'RJ',name:'Rajinikanth',ind:'Kollywood',nw:'$50M',pct:18,films:['Jailer','2.0','Kabali','Baasha']},
+  {init:'YASH',name:'Yash',ind:'Sandalwood',nw:'$15M',pct:8,films:['KGF 1','KGF 2','Toxic']},
+];
+const nwGrid=document.getElementById('nw-grid');
+stars.forEach(s=>{
+  nwGrid.innerHTML+=`<div class="nw-card">
+    <div class="nw-header">
+      <div class="nw-avatar">${s.init}</div>
+      <div><div class="nw-name">${s.name}</div><div class="nw-industry">${s.ind}</div></div>
+    </div>
+    <div class="nw-amount">${s.nw}</div>
+    <div class="nw-bar-bg"><div class="nw-bar" style="width:${s.pct}%"></div></div>
+    <div class="nw-films">${s.films.map(f=>`<span class="nw-film">${f}</span>`).join('')}</div>
+  </div>`;
+});
+
+// ── HIT & FLOP DATA ──────────────────────────────────────
+const hits=[
+  {n:'Pushpa 2: The Rule',m:'Allu Arjun, Rashmika',y:2024,earn:'₹1800 Cr'},
+  {n:'Baahubali 2',m:'Prabhas, Anushka',y:2017,earn:'₹1810 Cr'},
+  {n:'Jawan',m:'SRK, Nayanthara',y:2023,earn:'₹1160 Cr'},
+  {n:'KGF Chapter 2',m:'Yash, Sanjay Dutt',y:2022,earn:'₹1200 Cr'},
+  {n:'RRR',m:'NTR, Ram Charan',y:2022,earn:'₹1187 Cr'},
+  {n:'Pathaan',m:'SRK, Deepika',y:2023,earn:'₹1050 Cr'},
+  {n:'Kalki 2898 AD',m:'Prabhas, Deepika',y:2024,earn:'₹1000 Cr'},
+  {n:'Animal',m:'Ranbir Kapoor',y:2023,earn:'₹917 Cr'},
+  {n:'Gadar 2',m:'Sunny Deol, Amisha',y:2023,earn:'₹687 Cr'},
+  {n:'3 Idiots',m:'Aamir Khan, R. Madhavan',y:2009,earn:'₹460 Cr'},
+];
+const flops=[
+  {n:'Thugs of Hindostan',m:'Aamir Khan, Big B',y:2018,earn:'₹150 Cr (Budget ₹300Cr)'},
+  {n:'Zero',m:'SRK, Katrina, Anushka',y:2018,earn:'₹95 Cr (Budget ₹200Cr)'},
+  {n:'Laal Singh Chaddha',m:'Aamir Khan, Kareena',y:2022,earn:'₹58 Cr (Budget ₹180Cr)'},
+  {n:'Shamshera',m:'Ranbir Kapoor, Vaani',y:2022,earn:'₹42 Cr (Budget ₹150Cr)'},
+  {n:'Adipurush',m:'Prabhas, Kriti',y:2023,earn:'₹400 Cr (Budget ₹700Cr)'},
+  {n:'Radhe: Your Most Wanted Bhai',m:'Salman Khan',y:2021,earn:'₹48 Cr (Budget ₹200Cr)'},
+  {n:'Brahmastra Part 1',m:'Ranbir, Alia',y:2022,earn:'₹425 Cr (Budget ₹410Cr) — Break-even'},
+  {n:'Mission Mangal flop attempt',m:'Various',y:2019,earn:'Hit — wrong list!'},
+  {n:'Kites',m:'Hrithik Roshan, Barbara',y:2010,earn:'₹38 Cr (Budget ₹80Cr)'},
+  {n:'Ram-Leela overdub',m:'Ranveer, Deepika',y:2013,earn:'Misclassified — was a hit'},
+];
+const hitsList=document.getElementById('hits-list');
+const flopsList=document.getElementById('flops-list');
+hits.forEach((h,i)=>hitsList.innerHTML+=`<li class="hf-item">
+  <span class="hf-num">${i+1}</span>
+  <div class="hf-film"><div class="hf-film-name">${h.n}</div>
+  <div class="hf-film-meta">${h.m} · ${h.y}</div></div>
+  <span class="hf-earn green">${h.earn}</span></li>`);
+const realFlops=[
+  {n:'Thugs of Hindostan',m:'Aamir Khan, Amitabh',y:2018,earn:'FLOP — ₹150 Cr'},
+  {n:'Zero',m:'Shah Rukh Khan',y:2018,earn:'FLOP — ₹95 Cr'},
+  {n:'Laal Singh Chaddha',m:'Aamir Khan',y:2022,earn:'DISASTER — ₹58 Cr'},
+  {n:'Shamshera',m:'Ranbir Kapoor',y:2022,earn:'FLOP — ₹42 Cr'},
+  {n:'Adipurush',m:'Prabhas, Kriti Sanon',y:2023,earn:'FLOP — ₹400 Cr vs ₹700Cr budget'},
+  {n:'Radhe',m:'Salman Khan',y:2021,earn:'DISASTER — ₹48 Cr'},
+  {n:'Kites',m:'Hrithik Roshan',y:2010,earn:'FLOP — ₹38 Cr vs ₹80Cr budget'},
+  {n:'Mohenjo Daro',m:'Hrithik Roshan',y:2016,earn:'FLOP — ₹100 Cr vs ₹160Cr'},
+  {n:'Bard of Blood',m:'Emraan Hashmi',y:2019,earn:'FLOP — ₹12 Cr'},
+  {n:'Gunday',m:'Ranveer, Arjun',y:2014,earn:'BELOW AVG — ₹78 Cr'},
+];
+realFlops.forEach((f,i)=>flopsList.innerHTML+=`<li class="hf-item">
+  <span class="hf-num">${i+1}</span>
+  <div class="hf-film"><div class="hf-film-name">${f.n}</div>
+  <div class="hf-film-meta">${f.m} · ${f.y}</div></div>
+  <span class="hf-earn red">${f.earn}</span></li>`);
+
+// ── TIMELINE DATA ────────────────────────────────────────
+const milestones=[
+  {yr:1993,film:'Khalnayak',detail:'Sanjay Dutt blockbuster. One of the biggest of the 90s.',earn:'₹38 Cr',side:'left'},
+  {yr:1995,film:'Dilwale Dulhania Le Jayenge',detail:'DDLJ — The longest-running film in cinema history. Still running at Maratha Mandir.',earn:'₹101 Cr',side:'right'},
+  {yr:2001,film:'Lagaan',detail:'Aamir Khan. Oscar-nominated. Changed world\'s view of Indian cinema.',earn:'₹116 Cr',side:'left'},
+  {yr:2007,film:'Om Shanti Om',detail:'SRK & Deepika\'s debut. Blockbuster.',earn:'₹160 Cr',side:'right'},
+  {yr:2009,film:'3 Idiots',detail:'Aamir Khan. ₹460 Cr. Broke all Bollywood records at the time.',earn:'₹460 Cr',side:'left'},
+  {yr:2013,film:'Chennai Express',detail:'SRK biggest opening ever at that point.',earn:'₹423 Cr',side:'right'},
+  {yr:2015,film:'Baahubali: The Beginning',detail:'Changed Indian cinema. First pan-India blockbuster.',earn:'₹526 Cr',side:'left'},
+  {yr:2016,film:'Dangal',detail:'Aamir Khan. Highest grossing Indian film for years. ₹387 Cr India.',earn:'₹387 Cr',side:'right'},
+  {yr:2017,film:'Baahubali 2: The Conclusion',detail:'Why did Kattappa kill Baahubali? ₹1810 Cr. All-time Indian record.',earn:'₹1810 Cr',side:'left'},
+  {yr:2018,film:'KGF Chapter 1',detail:'Yash. Sandalwood goes national. ₹250 Cr debut.',earn:'₹250 Cr',side:'right'},
+  {yr:2019,film:'War',detail:'Hrithik vs Tiger. Biggest Bollywood opener. ₹475 Cr.',earn:'₹475 Cr',side:'left'},
+  {yr:2022,film:'RRR + KGF Chapter 2',detail:'Double blockbuster year. Both crossed ₹1000 Cr+. India conquers world box office.',earn:'₹2387 Cr',side:'right'},
+  {yr:2023,film:'Pathaan + Jawan + Gadar 2',detail:'Triple ₹1000 Cr blockbusters in one year. Historic Bollywood.',earn:'₹2897 Cr',side:'left'},
+  {yr:2024,film:'Pushpa 2: The Rule',detail:'Allu Arjun. ₹1800 Cr. Broke Baahubali 2 record. First Telugu film to rule all markets.',earn:'₹1800 Cr',side:'right'},
+];
+const tlWrap=document.getElementById('tl-wrap');
+milestones.forEach(m=>{
+  if(m.side==='right'){
+    tlWrap.innerHTML+=`<div class="tl-item">
+      <div class="tl-left"></div>
+      <div class="tl-center"><div class="tl-dot"></div></div>
+      <div class="tl-right">
+        <div class="tl-year">${m.yr}</div>
+        <div class="tl-film">${m.film}</div>
+        <div class="tl-detail">${m.detail} <span class="tl-earn">${m.earn}</span></div>
+      </div>
+    </div>`;
+  } else {
+    tlWrap.innerHTML+=`<div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-year">${m.yr}</div>
+        <div class="tl-film">${m.film}</div>
+        <div class="tl-detail">${m.detail} <span class="tl-earn">${m.earn}</span></div>
+      </div>
+      <div class="tl-center"><div class="tl-dot"></div></div>
+      <div class="tl-right"></div>
+    </div>`;
+  }
+});
+
+// ── COUNTER ANIMATION ────────────────────────────────────
+function animCount(el,target,suffix=''){
+  let n=0;const step=Math.ceil(target/80);
+  const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n.toLocaleString()+suffix;if(n>=target)clearInterval(t)},20);
+}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.dataset.target){animCount(e.target,+e.target.dataset.target,'+')}
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal,.hstat-num').forEach(el=>observer.observe(el));
+
+// ── LIGHTNING EFFECT ─────────────────────────────────────
+const lightning=document.getElementById('lightning');
+setInterval(()=>{
+  if(Math.random()<.15){
+    lightning.classList.add('flash');
+    setTimeout(()=>lightning.classList.remove('flash'),200);
+  }
+},3000);
+</script>
+</body>
+</html>
